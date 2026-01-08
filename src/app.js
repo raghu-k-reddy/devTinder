@@ -1,11 +1,17 @@
 const express = require('express');
+const connectDB = require('./config/database');
+
+
 const app = express();
-const port = 3000;
 
-app.use('/', (req, res) => {
-  res.send('Hello World!');
-});
 
-app.listen(port, () => {
-  console.log(`Example app listening at http://localhost:${port}`);
-});
+connectDB()
+    .then(()=>{
+        console.log("DB Connection successful");
+        app.listen(7777,()=>{
+            console.log("application is running at PORT:7777");
+        })
+    })
+    .catch((err)=>{
+       console.error("Failed DB Connection !", err);
+    })
